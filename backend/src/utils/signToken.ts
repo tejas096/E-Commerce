@@ -1,7 +1,11 @@
 import jwt from "jsonwebtoken";
 import { Response } from "express";
 export const signToken = (res: Response, user: object) => {
-  const secret: string = process.env.SECRET || "DEFAULT SECRET";
+  const secret = process.env.SECRET;
+
+  if (!secret) {
+    throw new Error("JWT secret is missing");
+  }
   const token = jwt.sign(user, secret, {
     expiresIn: "7d",
   });
@@ -10,7 +14,8 @@ export const signToken = (res: Response, user: object) => {
     httpOnly: true,
     secure: true,
     sameSite: "none",
-    maxAge: 1000 * 7 * 24 * 60 * 60,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: "/",
   });
 
   return token;
