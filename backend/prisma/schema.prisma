@@ -18,7 +18,7 @@ model User {
 
   name            String
   email           String   @unique
-  mobileNumber    String?  @unique
+  mobileNumber    String?  
   password        String?
   role            Role     @default(USER)
 

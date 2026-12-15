@@ -5,6 +5,7 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import { PageNotFound } from "./middlewares/PageNotFound";
 import { HandleError } from "./middlewares/HandleError";
+import auth from "./routes/auth";
 // import user from "./routes/user.routes";
 // import guide from "./routes/guide.routes";
 // import review from "./routes/review.routes";
@@ -28,6 +29,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api", apiLimiter);
 
+app.use("/api/auth", auth);
 // app.use("/api/user", user);
 // app.use("/api/guide", guide);
 // app.use("/api/review", review);
