@@ -1,4 +1,4 @@
-import { API_BASE_URL, apiClient } from "../../../lib/apiClient";
+import { API_ORIGIN, apiClient } from "../../../lib/apiClient";
 import type {
   ApiSuccessResponse,
   LoginRequestBody,
@@ -35,5 +35,5 @@ export const authService = {
     return response.data;
   },
 
-  getGoogleOAuthUrl: (): string => `${API_BASE_URL}/auth/google`,
+  getGoogleOAuthUrl: (): string => `${API_ORIGIN}/api/auth/google`,
 };
