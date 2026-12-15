@@ -5,15 +5,11 @@ const DEFAULT_API_ORIGIN = "http://localhost:5000";
 export const API_ORIGIN: string =
   import.meta.env.VITE_API_ORIGIN?.replace(/\/+$/, "") || DEFAULT_API_ORIGIN;
 
-export const API_BASE_URL: string =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "") ||
-  `${API_ORIGIN}/api`;
-
 /**
  * Shared Axios instance configured for cookie-based authentication (`token` httpOnly cookie).
  */
 export const apiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: `${API_ORIGIN}/api`,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
