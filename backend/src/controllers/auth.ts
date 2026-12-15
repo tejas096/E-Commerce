@@ -89,7 +89,7 @@ export const authController = {
         email: user.email,
         role: user.role,
       });
-      res.redirect(`${process.env.CLIENT_URL}/outh-success`);
+      res.redirect(`${process.env.CLIENT_URL}/`);
     } catch (err) {
       next(err);
     }
