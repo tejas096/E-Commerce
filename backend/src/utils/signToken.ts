@@ -9,7 +9,7 @@ export const signToken = (res: Response, user: object) => {
   res.cookie("token", token, {
     httpOnly: true,
     secure: true,
-    sameSite: "lax",
+    sameSite: "none",
     maxAge: 1000 * 7 * 24 * 60 * 60,
   });
 
