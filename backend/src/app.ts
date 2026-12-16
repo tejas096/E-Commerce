@@ -6,8 +6,8 @@ import cookieParser from "cookie-parser";
 import { PageNotFound } from "./middlewares/PageNotFound";
 import { HandleError } from "./middlewares/HandleError";
 import auth from "./routes/auth";
-// import user from "./routes/user.routes";
-// import guide from "./routes/guide.routes";
+import user from "./routes/user";
+import products from "./routes/product";
 // import review from "./routes/review.routes";
 import passport from "passport";
 import "./config/passport";
@@ -20,7 +20,7 @@ app.use(passport.initialize());
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: true,
     credentials: true,
   }),
 );
@@ -30,7 +30,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api", apiLimiter);
 
 app.use("/api/auth", auth);
-// app.use("/api/user", user);
+app.use("/api/user", user);
+app.use("/api/products", products);
 // app.use("/api/guide", guide);
 // app.use("/api/review", review);
 
