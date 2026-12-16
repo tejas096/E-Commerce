@@ -11,13 +11,7 @@ export const authController = {
     next: NextFunction,
   ): Promise<void> => {
     try {
-      const userData = login.safeParse(req.body);
-      if (!userData.success) throw userData.error;
-
-      const usercreated: loginType = userData.data;
-
-      const user = await authService.loginCheck(usercreated);
-
+      const user = await authService.loginCheck(req.body);
       signToken(res, {
         id: user.id,
         name: user.name,
@@ -38,12 +32,7 @@ export const authController = {
     next: NextFunction,
   ): Promise<void> => {
     try {
-      const userData = signup.safeParse(req.body);
-      if (!userData.success) throw userData.error;
-
-      const usercreated: signupType = userData.data;
-      const user = await authService.createUser(usercreated);
-
+      const user = await authService.createUser(req.body);
       signToken(res, {
         id: user.id,
         name: user.name,
@@ -68,7 +57,7 @@ export const authController = {
       res.clearCookie("token", {
         httpOnly: true,
         secure: true,
-        sameSite: "lax",
+        sameSite: "none",
       });
       res.status(200).json(new ApiResponse("User Logout Successfully."));
     } catch (err) {

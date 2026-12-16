@@ -1,6 +1,5 @@
 import { prisma } from "../config/db";
-import { User } from "../generated/prisma/client";
-import { signupType } from "../validators/auth";
+import { Prisma, User } from "../generated/prisma/client";
 
 export const authRepo = {
   findByEmail: async (email: string): Promise<User | null> => {
@@ -11,7 +10,7 @@ export const authRepo = {
     });
   },
 
-  create: async (user: Omit<signupType, "confirmPassword">): Promise<User> => {
+  create: async (user: Prisma.UserCreateInput): Promise<User> => {
     return await prisma.user.create({
       data: user,
     });
